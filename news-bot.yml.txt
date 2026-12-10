@@ -1,0 +1,51 @@
+name: News Bot
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'      # every 15 minutes (GitHub may start it a few minutes late)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Post the newest headline right now (ignores the limits and the already-posted list)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write                # lets the bot keep its memory on its own branches
+
+concurrency:
+  group: news-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Make and send the next news post
+        run: node src/run.js
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE: ${{ inputs.force }}
+
+      - name: Keep the last picture to look at
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: last-post
+          path: out/
+          retention-days: 3
+          if-no-files-found: ignore

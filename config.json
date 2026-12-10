@@ -1,0 +1,43 @@
+{
+  "pageName": "Digital Pakistan",
+  "brandColor": "#0b5cad",
+  "template": "bold",
+  "size": "1080x1080",
+  "logo": "assets/logo.jpg",
+  "logoPosition": "tl",
+  "logoShape": "square",
+  "logoSize": 20,
+  "labelMode": "auto",
+  "fixedLabel": "LATEST",
+  "hashtags": "#DigitalPakistan #Pakistan #News",
+  "includeLink": true,
+  "details": "comment",
+  "language": "same",
+  "useArticlePhoto": true,
+  "hostImages": true,
+
+  "categories": { "top": true, "business": true, "showbiz": true, "tech": true, "sports": true },
+
+  "topics": [
+    { "label": "POLITICS", "query": "Maryam Nawaz" },
+    { "label": "SHOWBIZ", "query": "Pakistani actor OR actress" },
+    { "label": "MOBILES", "query": "new mobile launch Pakistan" },
+    { "label": "SPORTS", "query": "Pakistan cricket" }
+  ],
+
+  "extraFeeds": [],
+
+  "labelRules": [
+    { "match": "maryam nawaz|nawaz sharif|shehbaz|imran khan|bilawal|zardari|cm punjab|prime minister|national assembly|senate", "label": "POLITICS" },
+    { "match": "actor|actress|drama|film|singer|showbiz|mahira|fawad|hania|ahad raza|ayeza|iqra aziz", "label": "SHOWBIZ" },
+    { "match": "iphone|samsung|galaxy|infinix|tecno|vivo|oppo|xiaomi|realme|redmi|smartphone|launches|price in pakistan", "label": "MOBILES" },
+    { "match": "cricket|psl|babar azam|rizwan|shaheen afridi|pcb|hockey|football", "label": "SPORTS" }
+  ],
+
+  "maxAgeHours": 4,
+  "maxPerDay": 12,
+  "minGapMinutes": 45,
+  "activeHours": [7, 23],
+  "timezone": "Asia/Karachi",
+  "geminiModel": "gemini-flash-latest"
+}
