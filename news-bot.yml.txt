@@ -32,7 +32,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
 
       - name: Make and send the next news post
-        run: node src/run.js
+        run: node run.js
         env:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

@@ -15,9 +15,13 @@ GitHub → the **+** at the top right → **New repository** → name it `news-b
 (Public is free and unlimited. Your Make address and keys stay hidden in Secrets, not in the code. If you choose Private the bot still works, but GitHub gives you fewer free minutes and the picture link `image_url` will not open for Make, so use `image_base64` instead.)
 
 **2. Upload the files**
-Unzip this folder. On the new repository page click **uploading an existing file**, then drag in everything from inside the unzipped folder (all files and the `.github`, `src`, `assets`, `fonts` folders). Click **Commit changes**.
+Unzip this folder. It has no sub-folders, only files. On your repository page click **Add file → Upload files**, open the unzipped folder, press **Ctrl+A** to select every file, and drag them in (or use **choose your files**). Wait until all files are listed, then click **Commit changes**. If GitHub asks about files that already exist, the new ones simply replace them.
 
-If the `.github` folder did not upload: **Add file → Create new file**, type `.github/workflows/news-bot.yml` as the name, paste the text from `news-bot.yml.txt`, and commit.
+Then move the workflow file into place (this is what makes the schedule run):
+open `news-bot.yml.txt` on GitHub → click the pencil (Edit) → in the file name box at the top delete the name and type `.github/workflows/news-bot.yml` → **Commit changes**.
+(If that does not work: **Add file → Create new file**, type `.github/workflows/news-bot.yml` as the name, paste the text from `news-bot.yml.txt`, commit, and then delete `news-bot.yml.txt`.)
+
+After this the repository should show these files: `run.js`, `feeds.js`, `text.js`, `render.js`, `store.js`, `publish.js`, `util.js`, `config.json`, `logo.jpg`, three `.ttf` font files, `package.json`, `package-lock.json`, and the `.github` folder.
 
 **3. Set up Make (this is the part that posts to Facebook)**
 1. make.com → **Create a new scenario**.
@@ -58,7 +62,7 @@ Facebook's tools for Pages do not include pinning a comment, so the bot posts th
 | `pageName`, `hashtags`, `brandColor` | Name and colour on the picture, hashtags in the post |
 | `template` | `bold`, `card` or `center` |
 | `size` | `1080x1080`, `1080x1350` or `1200x630` |
-| `logo`, `logoPosition`, `logoShape`, `logoSize` | Your logo file (replace `assets/logo.jpg`), `tl` `tr` `tc`, `square` `circle` `original` |
+| `logo`, `logoPosition`, `logoShape`, `logoSize` | Your logo file (upload a new `logo.jpg` to replace it), `tl` `tr` `tc`, `square` `circle` `original` |
 | `categories` | Switch news types on or off |
 | `topics` | People or subjects to follow: `{ "label": "POLITICS", "query": "Maryam Nawaz" }` |
 | `labelRules` | Words in a headline that decide its label on the picture |
@@ -80,4 +84,4 @@ Facebook's tools for Pages do not include pinning a comment, so the bot posts th
 - GitHub sometimes starts a scheduled run a few minutes late. That is normal.
 - The bot keeps its memory on two branches called `state` and `images`. They are rewritten each time, so the repository does not grow. You can ignore them.
 - Articles and photos belong to the news websites. The bot only uses short summaries and always shows the source and link. If your Page earns money, set `"useArticlePhoto": false`.
-- The fonts (Poppins and Noto Nastaliq Urdu) are free under the SIL Open Font License; the licence files are in `fonts/`.
+- The fonts (Poppins and Noto Nastaliq Urdu) are free under the SIL Open Font License; the licence files are next to them.

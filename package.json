@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Makes a branded news picture with description and details and sends it to your Facebook Page automation, every 15 minutes, from GitHub Actions.",
   "scripts": {
-    "start": "node src/run.js"
+    "start": "node run.js"
   },
   "engines": {
     "node": ">=20"

@@ -3,7 +3,7 @@
   "brandColor": "#0b5cad",
   "template": "bold",
   "size": "1080x1080",
-  "logo": "assets/logo.jpg",
+  "logo": "logo.jpg",
   "logoPosition": "tl",
   "logoShape": "square",
   "logoSize": 20,
